@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>System Critical Error</title>
+    <style>
+        /* Весь CSS теперь здесь */
+        body {
+            background-color: #000;
+            color: #0f0;
+            font-family: 'Courier New', Courier, monospace;
+            margin: 0;
+            overflow: hidden;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            user-select: none;
+            /* Сначала разрешаем клики, чтобы сработал звук */
+            cursor: crosshair;
+        }
+
+        .container {
+            text-align: center;
+            z-index: 10;
+            padding: 20px;
+            border: 1px solid #333;
+            background: rgba(20, 20, 20, 0.9);
+            border-radius: 10px;
+        }
+
+        .timer {
+            font-size: 8rem;
+            color: #f00;
+            text-shadow: 0 0 20px #f00;
+            margin: 20px 0;
+        }
+
+        /* Эффекты лагов и тряски */
+        .glitch-bg {
+            animation: shake 0.1s infinite;
+            background-color: #1a0000 !important;
+        }
+
+        @keyframes shake {
+            0% { transform: translate(2px, 1px) rotate(0deg); }
+            20% { transform: translate(-3px, -2px) rotate(1deg); }
+            40% { transform: translate(-1px, 2px) rotate(-1deg); }
+            60% { transform: translate(3px, 1px) rotate(0deg); }
+            80% { transform: translate(-1px, -1px) rotate(1deg); }
+            100% { transform: translate(1px, -2px) rotate(-1deg); }
+        }
+
+        .glitch-block {
+            position: absolute;
+            background: rgba(255, 0, 0, 0.3);
+            border: 1px solid white;
+            z-index: 100;
+            pointer-events: none;
+        }
+
+        #status-title {
+            transition: color 0.5s ease;
+        }
+    </style>
+</head>
+<body onclick="startPrank()">
+
+    <div class="container" id="main-ui">
+        <h1 id="status-title">СИСТЕМА ЗАБЛОКИРОВАНА</h1>
+        <p id="main-text">Нажмите в любом месте для сканирования ошибок...</p>
+        <div id="timer-display" class="timer" style="display: none;">60</div>
+    </div>
+
+    <!-- Звук шипения -->
+    <audio id="hiss-sound" loop>
+        <source src="https://www.soundjay.com/communication/static-noise-01.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        let isStarted = false;
+        const statusTitle = document.getElementById('status-title');
+        const mainText = document.getElementById('main-text');
+        const timerDisplay = document.getElementById('timer-display');
+        const body = document.body;
+        const hiss = document.getElementById('hiss-sound');
+
+        // Функция запускается по первому клику пользователя
+        function startPrank() {
+            if (isStarted) return;
+            isStarted = true;
+
+            // Включаем шипение
+            hiss.play().catch(e => console.log("Звук заблокирован браузером"));
+
+            // Блокируем клики после начала
+            body.style.pointerEvents = "none";
+
+            // Начало отсчета
+            statusTitle.innerText = "УНИЧТОЖЕНИЕ УСТРОЙСТВА ПРИНЯТО 🫡";
+            statusTitle.style.color = "#ff4d4d";
+            mainText.innerText = "До полной очистки памяти осталось:";
+            timerDisplay.style.display = "block";
+            
+            startTimer(60);
+        }
+
+        function startTimer(seconds) {
+            let timeLeft = seconds;
+            const interval = setInterval(() => {
+                timeLeft--;
+                timerDisplay.innerText = timeLeft;
+                if (timeLeft <= 0) {
+                    clearInterval(interval);
+                    startDestruction();
+                }
+            }, 1000);
+        }
+
+        function startDestruction() {
+            statusTitle.innerText = "ERROR 404: СИСТЕМА РАЗРУШЕНА";
+            mainText.innerText = "УДАЛЕНИЕ ЯДРА ОС... FATAL_ERROR";
+            body.classList.add('glitch-bg');
+            
+            // Генерируем визуальные артефакты (лаги) в течение 20 секунд
+            const destructionInterval = setInterval(() => {
+                createGlitchBlock();
+            }, 200);
+
+            setTimeout(() => {
+                clearInterval(destructionInterval);
+                hiss.pause();
+                showPrankResult();
+            }, 20000); // 20 секунд разрушения
+        }
+
+        function createGlitchBlock() {
+            const block = document.createElement('div');
+            block.className = 'glitch-block';
+            block.style.top = Math.random() * 100 + 'vh';
+            block.style.left = Math.random() * 100 + 'vw';
+            block.style.width = Math.random() * 80 + '%';
+            block.style.height = Math.random() * 10 + 'px';
+            document.body.appendChild(block);
+            setTimeout(() => block.remove(), 150);
+        }
+
+        function showPrankResult() {
+            body.classList.remove('glitch-bg');
+            body.style.pointerEvents = "auto";
+            body.style.cursor = "default";
+            statusTitle.innerText = "РОЗЫГРЫШ! 😂";
+            statusTitle.style.color = "#4CAF50";
+            mainText.innerText = "Твой девайс в безопасности. Это был просто скрипт!";
+            timerDisplay.style.display = "none";
+        }
+    </script>
+</body>
+</html>
+What is the boobs Store did you sort Scrooge good luck with the car Google phone don't worry
